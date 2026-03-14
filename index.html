@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" data-design="A">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baker Simmons — Attorneys and Counsellors at Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Oswald:wght@400;500;600&family=Lato:wght@300;400;700&display=swap">
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ── DESIGN SWITCHER ── */
+.design-switcher {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.design-label {
+  font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #fff; background: rgba(0,0,0,0.55); padding: 3px 8px; border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+}
+.switcher-row { display: flex; gap: 8px; }
+.sw-btn {
+  width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6);
+  cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; color: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px;
+  transition: all 0.2s; opacity: 0.55; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+}
+.sw-btn span.sw-letter { font-size: 14px; font-weight: 700; }
+.sw-btn span.sw-name { font-size: 8px; opacity: 0.8; letter-spacing: 0.08em; }
+.sw-btn.active { opacity: 1; transform: scale(1.12); border-color: #fff; }
+.sw-btn:hover { opacity: 0.85; }
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN A — "The Standard" 
+   Deep charcoal #1A1A1A · Crimson #B91C1C · Off-white #F8F5F0
+   DM Serif Display + DM Sans — editorial authority
+═══════════════════════════════════════════════════════ */
+[data-design="A"] {
+  --bg: #F8F5F0;
+  --surface: #EFEBE3;
+  --text: #1A1A1A;
+  --muted: #5C5147;
+  --accent: #B91C1C;
+  --accent2: #7C1212;
+  --border: #D6CFBF;
+  --hf: 'DM Serif Display', serif;
+  --bf: 'DM Sans', sans-serif;
+}
+[data-design="A"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="A"] .nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--text); padding: 0 56px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-design="A"] .nav-logo { font-family: var(--hf); font-size: 17px; color: #fff; letter-spacing: 0.02em; }
+[data-design="A"] .nav-logo span { color: var(--accent); font-style: italic; }
+[data-design="A"] .nav-links { display: flex; gap: 32px; align-items: center; }
+[data-design="A"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.75); transition: color 0.2s; }
+[data-design="A"] .nav-links a:hover { color: #fff; }
+[data-design="A"] .nav-cta { background: var(--accent); color: #fff !important; padding: 9px 20px; font-size: 10px !important; letter-spacing: 0.14em; transition: background 0.2s !important; }
+[data-design="A"] .nav-cta:hover { background: var(--accent2) !important; }
+
+[data-design="A"] .hero {
+  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 64px; overflow: hidden;
+}
+[data-design="A"] .hero-left {
+  background: var(--text); display: flex; flex-direction: column;
+  justify-content: center; padding: 80px 64px; position: relative;
+}
+[data-design="A"] .hero-left::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent);
+}
+[data-design="A"] .hero-eyebrow {
+  font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+[data-design="A"] .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+[data-design="A"] .hero-h1 { font-family: var(--hf); font-size: clamp(48px, 5.5vw, 72px); line-height: 1.0; color: #fff; margin-bottom: 12px; }
+[data-design="A"] .hero-h1 em { color: var(--accent); font-style: italic; display: block; }
+[data-design="A"] .hero-sub { font-family: var(--bf); font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.65); margin-bottom: 48px; max-width: 420px; }
+[data-design="A"] .hero-stats { display: flex; gap: 40px; margin-bottom: 48px; }
+[data-design="A"] .stat-num { font-family: var(--hf); font-size: 44px; color: var(--accent); line-height: 1; }
+[data-design="A"] .stat-label { font-family: var(--bf); font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+[data-design="A"] .hero-btns { display: flex; gap: 16px; }
+[data-design="A"] .btn-primary { background: var(--accent); color: #fff; padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s; }
+[data-design="A"] .btn-primary:hover { background: var(--accent2); }
+[data-design="A"] .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="A"] .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+[data-design="A"] .hero-right { position: relative; overflow: hidden; }
+[data-design="A"] .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(40%) contrast(1.1); opacity: 0.85; }
+[data-design="A"] .hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #1A1A1A 0%, rgba(26,26,26,0.1) 40%, transparent 100%); }
+
+[data-design="A"] .barstrip {
+  background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding: 16px 56px; display: flex; gap: 0; overflow-x: auto;
+}
+[data-design="A"] .barstrip-item { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding: 0 24px; border-right: 1px solid var(--border); }
+[data-design="A"] .barstrip-item:first-child { padding-left: 0; }
+[data-design="A"] .barstrip-label { font-size: 9px; color: var(--accent); display: block; margin-bottom: 2px; }
+
+[data-design="A"] .section { padding: 96px 56px; }
+[data-design="A"] .section-label { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+[data-design="A"] .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+[data-design="A"] .section-h2 { font-family: var(--hf); font-size: clamp(32px, 3.5vw, 46px); line-height: 1.1; color: var(--text); margin-bottom: 20px; }
+[data-design="A"] .section-h2 em { font-style: italic; color: var(--accent); }
+
+[data-design="A"] .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-top: 48px; }
+[data-design="A"] .practice-card { background: var(--bg); padding: 36px 32px; transition: background 0.2s; }
+[data-design="A"] .practice-card:hover { background: var(--surface); }
+[data-design="A"] .pc-icon { width: 40px; height: 40px; margin-bottom: 20px; color: var(--accent); }
+[data-design="A"] .pc-title { font-family: var(--hf); font-size: 20px; color: var(--text); margin-bottom: 10px; }
+[data-design="A"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+[data-design="A"] .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 48px; }
+[data-design="A"] .about-left { font-family: var(--bf); font-size: 15px; line-height: 1.8; color: var(--muted); }
+[data-design="A"] .about-left p + p { margin-top: 16px; }
+[data-design="A"] .about-right { display: flex; flex-direction: column; gap: 32px; }
+[data-design="A"] .attorney-card { border-left: 3px solid var(--accent); padding-left: 24px; }
+[data-design="A"] .atty-name { font-family: var(--hf); font-size: 22px; color: var(--text); margin-bottom: 4px; }
+[data-design="A"] .atty-title { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+[data-design="A"] .atty-bio { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+[data-design="A"] .atty-bar { font-family: var(--bf); font-size: 11px; color: var(--muted); margin-top: 10px; font-style: italic; }
+
+[data-design="A"] .creds-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+[data-design="A"] .cred-badge { background: var(--surface); border: 1px solid var(--border); padding: 8px 16px; font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+[data-design="A"] .cta-section {
+  background: var(--text); padding: 80px 56px;
+  display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+}
+[data-design="A"] .cta-h2 { font-family: var(--hf); font-size: clamp(28px, 3vw, 42px); color: #fff; line-height: 1.2; }
+[data-design="A"] .cta-h2 em { color: var(--accent); font-style: italic; }
+[data-design="A"] .cta-sub { font-family: var(--bf); font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 12px; line-height: 1.6; }
+
+[data-design="A"] .contact-section { padding: 80px 56px; background: var(--surface); }
+[data-design="A"] .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+[data-design="A"] .ci-list { display: flex; flex-direction: column; gap: 28px; }
+[data-design="A"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="A"] .ci-icon { width: 44px; height: 44px; background: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+[data-design="A"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+[data-design="A"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="A"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="A"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="A"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="A"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+[data-design="A"] .fi, [data-design="A"] .ft, [data-design="A"] .fsel {
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--bf); font-size: 14px;
+  padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s;
+}
+[data-design="A"] .fi:focus, [data-design="A"] .ft:focus, [data-design="A"] .fsel:focus { border-color: var(--accent); }
+[data-design="A"] .ft { resize: vertical; min-height: 110px; }
+[data-design="A"] .fsel option { background: var(--bg); }
+[data-design="A"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; opacity: 0.7; }
+
+[data-design="A"] .footer {
+  background: #111; border-top: 1px solid #2a2a2a;
+  padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+}
+[data-design="A"] .footer-logo { font-family: var(--hf); font-size: 15px; color: rgba(255,255,255,0.9); }
+[data-design="A"] .footer-logo span { color: var(--accent); font-style: italic; }
+[data-design="A"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(255,255,255,0.4); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="A"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.5); text-align: right; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN B — "The Fight"
+   Pitch black #0A0A0A · Electric gold #D4AF37 · Warm white #FAF8F4
+   Bebas Neue + Lato — confrontational, high-stakes
+═══════════════════════════════════════════════════════ */
+[data-design="B"] {
+  --bg: #FAF8F4;
+  --surface: #F0EDE7;
+  --text: #0A0A0A;
+  --muted: #4A4540;
+  --accent: #B8860B;
+  --accent-bright: #D4AF37;
+  --border: #D8D2C8;
+  --hf: 'Bebas Neue', sans-serif;
+  --bf: 'Lato', sans-serif;
+}
+[data-design="B"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="B"] .nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--text); padding: 0 56px; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid var(--accent-bright);
+}
+[data-design="B"] .nav-logo { font-family: var(--hf); font-size: 22px; color: #fff; letter-spacing: 0.06em; }
+[data-design="B"] .nav-logo span { color: var(--accent-bright); }
+[data-design="B"] .nav-links { display: flex; gap: 32px; align-items: center; }
+[data-design="B"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+[data-design="B"] .nav-links a:hover { color: var(--accent-bright); }
+[data-design="B"] .nav-cta { background: var(--accent-bright); color: #000 !important; padding: 9px 20px; font-size: 10px !important; font-weight: 900 !important; }
+
+[data-design="B"] .hero {
+  min-height: 100vh; position: relative; display: flex; align-items: center;
+  padding-top: 68px; overflow: hidden; background: var(--text);
+}
+[data-design="B"] .hero-bg { position: absolute; inset: 0; z-index: 0; }
+[data-design="B"] .hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.2); opacity: 0.18; }
+[data-design="B"] .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,10,10,0.95) 40%, rgba(10,10,10,0.6) 100%); }
+[data-design="B"] .hero-content { position: relative; z-index: 1; padding: 80px 56px; max-width: 820px; }
+[data-design="B"] .hero-tag { font-family: var(--bf); font-size: 11px; font-weight: 900; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 24px; }
+[data-design="B"] .hero-h1 { font-family: var(--hf); font-size: clamp(64px, 9vw, 120px); line-height: 0.92; color: #fff; margin-bottom: 32px; letter-spacing: 0.02em; }
+[data-design="B"] .hero-h1 .line2 { color: var(--accent-bright); display: block; }
+[data-design="B"] .hero-sub { font-family: var(--bf); font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.6); margin-bottom: 48px; max-width: 560px; font-weight: 300; }
+[data-design="B"] .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+[data-design="B"] .btn-primary { background: var(--accent-bright); color: #000; padding: 16px 32px; font-family: var(--bf); font-size: 11px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; transition: background 0.2s; }
+[data-design="B"] .btn-primary:hover { background: #fff; }
+[data-design="B"] .btn-ghost { border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.8); padding: 16px 32px; font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="B"] .btn-ghost:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+[data-design="B"] .hero-stats-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  background: var(--accent-bright); display: flex;
+}
+[data-design="B"] .hsb-item { flex: 1; padding: 22px 32px; border-right: 1px solid rgba(0,0,0,0.15); }
+[data-design="B"] .hsb-item:last-child { border-right: none; }
+[data-design="B"] .hsb-num { font-family: var(--hf); font-size: 42px; color: #000; letter-spacing: 0.02em; line-height: 1; }
+[data-design="B"] .hsb-label { font-family: var(--bf); font-size: 9px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(0,0,0,0.6); margin-top: 2px; }
+
+[data-design="B"] .barstrip { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 56px; display: flex; gap: 0; overflow-x: auto; }
+[data-design="B"] .barstrip-item { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding: 0 24px; border-right: 1px solid var(--border); }
+[data-design="B"] .barstrip-item:first-child { padding-left: 0; }
+[data-design="B"] .barstrip-label { font-size: 9px; color: var(--accent); display: block; margin-bottom: 2px; }
+
+[data-design="B"] .section { padding: 88px 56px; }
+[data-design="B"] .section-label { font-family: var(--bf); font-size: 10px; font-weight: 900; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+[data-design="B"] .section-h2 { font-family: var(--hf); font-size: clamp(40px, 4.5vw, 64px); line-height: 0.95; color: var(--text); margin-bottom: 20px; letter-spacing: 0.02em; }
+[data-design="B"] .section-h2 em { color: var(--accent); font-style: normal; }
+
+[data-design="B"] .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+[data-design="B"] .practice-card { background: var(--text); padding: 36px 28px; position: relative; overflow: hidden; transition: transform 0.2s; }
+[data-design="B"] .practice-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-bright); }
+[data-design="B"] .practice-card:hover { transform: translateY(-4px); }
+[data-design="B"] .pc-icon { width: 36px; height: 36px; margin-bottom: 20px; color: var(--accent-bright); }
+[data-design="B"] .pc-title { font-family: var(--hf); font-size: 24px; color: #fff; margin-bottom: 10px; letter-spacing: 0.02em; }
+[data-design="B"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.55); font-weight: 300; }
+
+[data-design="B"] .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; margin-top: 48px; }
+[data-design="B"] .about-left { font-family: var(--bf); font-size: 15px; line-height: 1.8; color: var(--muted); font-weight: 300; }
+[data-design="B"] .about-left p + p { margin-top: 16px; }
+[data-design="B"] .about-right { display: flex; flex-direction: column; gap: 36px; }
+[data-design="B"] .attorney-card { background: var(--text); padding: 32px; position: relative; }
+[data-design="B"] .attorney-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent-bright); }
+[data-design="B"] .atty-name { font-family: var(--hf); font-size: 26px; color: #fff; margin-bottom: 4px; letter-spacing: 0.02em; }
+[data-design="B"] .atty-title { font-family: var(--bf); font-size: 10px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 12px; }
+[data-design="B"] .atty-bio { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.6); font-weight: 300; }
+[data-design="B"] .atty-bar { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+
+[data-design="B"] .creds-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+[data-design="B"] .cred-badge { background: transparent; border: 1px solid var(--border); padding: 7px 14px; font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+[data-design="B"] .cta-section { background: var(--accent-bright); padding: 72px 56px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+[data-design="B"] .cta-h2 { font-family: var(--hf); font-size: clamp(36px, 4vw, 56px); color: #000; line-height: 0.95; letter-spacing: 0.02em; }
+[data-design="B"] .cta-sub { font-family: var(--bf); font-size: 14px; color: rgba(0,0,0,0.65); margin-top: 12px; font-weight: 400; }
+[data-design="B"] .cta-section .btn-primary { background: #000; color: var(--accent-bright); }
+[data-design="B"] .cta-section .btn-primary:hover { background: #1A1A1A; }
+
+[data-design="B"] .contact-section { padding: 80px 56px; background: var(--surface); }
+[data-design="B"] .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+[data-design="B"] .ci-list { display: flex; flex-direction: column; gap: 28px; }
+[data-design="B"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="B"] .ci-icon { width: 44px; height: 44px; background: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent-bright); }
+[data-design="B"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+[data-design="B"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="B"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="B"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="B"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="B"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+[data-design="B"] .fi, [data-design="B"] .ft, [data-design="B"] .fsel {
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--bf); font-size: 14px;
+  padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s;
+}
+[data-design="B"] .fi:focus, [data-design="B"] .ft:focus, [data-design="B"] .fsel:focus { border-color: var(--accent); }
+[data-design="B"] .ft { resize: vertical; min-height: 110px; }
+[data-design="B"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+[data-design="B"] .footer { background: var(--text); border-top: 2px solid var(--accent-bright); padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="B"] .footer-logo { font-family: var(--hf); font-size: 18px; color: #fff; letter-spacing: 0.04em; }
+[data-design="B"] .footer-logo span { color: var(--accent-bright); }
+[data-design="B"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="B"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.45); text-align: right; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN C — "The Institution"
+   Federal navy #1B3558 · Slate white #F5F7FA · Bronze #A0855A
+   Source Serif 4 + Lato — civic gravitas, trusted authority
+═══════════════════════════════════════════════════════ */
+[data-design="C"] {
+  --bg: #F5F7FA;
+  --surface: #E8ECF2;
+  --navy: #1B3558;
+  --text: #0F1F33;
+  --muted: #4A5568;
+  --accent: #A0855A;
+  --border: #CDD5E0;
+  --hf: 'Source Serif 4', serif;
+  --bf: 'Lato', sans-serif;
+}
+[data-design="C"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="C"] .nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--navy); padding: 0 56px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-design="C"] .nav-logo { font-family: var(--hf); font-size: 16px; color: #fff; letter-spacing: 0.01em; font-weight: 600; }
+[data-design="C"] .nav-logo span { color: var(--accent); font-style: italic; }
+[data-design="C"] .nav-links { display: flex; gap: 28px; align-items: center; }
+[data-design="C"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+[data-design="C"] .nav-links a:hover { color: #fff; }
+[data-design="C"] .nav-cta { background: var(--accent); color: #fff !important; padding: 9px 20px; }
+
+[data-design="C"] .hero {
+  min-height: 100vh; display: grid; grid-template-columns: 55% 45%;
+  padding-top: 64px; overflow: hidden;
+}
+[data-design="C"] .hero-left {
+  background: var(--navy); display: flex; flex-direction: column;
+  justify-content: center; padding: 80px 64px; position: relative; overflow: hidden;
+}
+[data-design="C"] .hero-left::after {
+  content: ''; position: absolute; bottom: -60px; right: -60px;
+  width: 240px; height: 240px; border: 40px solid rgba(160,133,90,0.12); border-radius: 50%;
+}
+[data-design="C"] .hero-eyebrow {
+  font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 10px;
+}
+[data-design="C"] .hero-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: rgba(160,133,90,0.5); }
+[data-design="C"] .hero-h1 { font-family: var(--hf); font-size: clamp(40px, 4.5vw, 60px); line-height: 1.08; color: #fff; margin-bottom: 24px; font-weight: 300; }
+[data-design="C"] .hero-h1 strong { font-weight: 600; display: block; }
+[data-design="C"] .hero-h1 em { color: var(--accent); font-style: italic; display: block; }
+[data-design="C"] .hero-sub { font-family: var(--bf); font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.6); margin-bottom: 48px; font-weight: 300; }
+[data-design="C"] .hero-stats { display: flex; gap: 36px; margin-bottom: 44px; }
+[data-design="C"] .stat-num { font-family: var(--hf); font-size: 40px; color: var(--accent); line-height: 1; font-weight: 600; }
+[data-design="C"] .stat-label { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+[data-design="C"] .hero-btns { display: flex; gap: 14px; }
+[data-design="C"] .btn-primary { background: var(--accent); color: #fff; padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s; }
+[data-design="C"] .btn-primary:hover { background: #8a7248; }
+[data-design="C"] .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.75); padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="C"] .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+[data-design="C"] .hero-right { position: relative; overflow: hidden; }
+[data-design="C"] .hero-right img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
+[data-design="C"] .hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, rgba(27,53,88,0.2) 35%, transparent 100%); }
+
+[data-design="C"] .barstrip { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 56px; display: flex; gap: 0; overflow-x: auto; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+[data-design="C"] .barstrip-item { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding: 0 24px; border-right: 1px solid var(--border); }
+[data-design="C"] .barstrip-item:first-child { padding-left: 0; }
+[data-design="C"] .barstrip-label { font-size: 9px; color: var(--accent); display: block; margin-bottom: 2px; }
+
+[data-design="C"] .section { padding: 88px 56px; }
+[data-design="C"] .section-label { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+[data-design="C"] .section-h2 { font-family: var(--hf); font-size: clamp(30px, 3vw, 42px); line-height: 1.15; color: var(--text); margin-bottom: 16px; font-weight: 300; }
+[data-design="C"] .section-h2 strong { font-weight: 600; }
+[data-design="C"] .section-h2 em { color: var(--accent); font-style: italic; }
+
+[data-design="C"] .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+[data-design="C"] .practice-card { background: #fff; border: 1px solid var(--border); padding: 32px 28px; transition: box-shadow 0.2s, transform 0.2s; }
+[data-design="C"] .practice-card:hover { box-shadow: 0 8px 32px rgba(27,53,88,0.12); transform: translateY(-3px); }
+[data-design="C"] .pc-icon { width: 38px; height: 38px; margin-bottom: 18px; color: var(--navy); }
+[data-design="C"] .pc-title { font-family: var(--hf); font-size: 19px; color: var(--text); margin-bottom: 10px; font-weight: 600; }
+[data-design="C"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: var(--muted); font-weight: 400; }
+
+[data-design="C"] .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; margin-top: 48px; }
+[data-design="C"] .about-left { font-family: var(--bf); font-size: 15px; line-height: 1.8; color: var(--muted); }
+[data-design="C"] .about-left p + p { margin-top: 16px; }
+[data-design="C"] .about-right { display: flex; flex-direction: column; gap: 28px; }
+[data-design="C"] .attorney-card { background: #fff; border: 1px solid var(--border); padding: 28px 28px 28px 32px; position: relative; }
+[data-design="C"] .attorney-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy); }
+[data-design="C"] .atty-name { font-family: var(--hf); font-size: 22px; color: var(--text); margin-bottom: 4px; font-weight: 600; }
+[data-design="C"] .atty-title { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+[data-design="C"] .atty-bio { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+[data-design="C"] .atty-bar { font-family: var(--bf); font-size: 11px; color: var(--muted); margin-top: 10px; opacity: 0.7; }
+
+[data-design="C"] .creds-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+[data-design="C"] .cred-badge { background: var(--surface); border: 1px solid var(--border); padding: 7px 14px; font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+[data-design="C"] .cta-section { background: var(--navy); padding: 72px 56px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+[data-design="C"] .cta-h2 { font-family: var(--hf); font-size: clamp(28px, 3vw, 42px); color: #fff; line-height: 1.2; font-weight: 300; }
+[data-design="C"] .cta-h2 strong { font-weight: 600; display: block; }
+[data-design="C"] .cta-h2 em { color: var(--accent); font-style: italic; }
+[data-design="C"] .cta-sub { font-family: var(--bf); font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 12px; }
+
+[data-design="C"] .contact-section { padding: 80px 56px; background: #fff; }
+[data-design="C"] .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+[data-design="C"] .ci-list { display: flex; flex-direction: column; gap: 28px; }
+[data-design="C"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="C"] .ci-icon { width: 44px; height: 44px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+[data-design="C"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+[data-design="C"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="C"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="C"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="C"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="C"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+[data-design="C"] .fi, [data-design="C"] .ft, [data-design="C"] .fsel {
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--bf); font-size: 14px;
+  padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s;
+}
+[data-design="C"] .fi:focus, [data-design="C"] .ft:focus, [data-design="C"] .fsel:focus { border-color: var(--navy); }
+[data-design="C"] .ft { resize: vertical; min-height: 110px; }
+[data-design="C"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; opacity: 0.75; }
+
+[data-design="C"] .footer { background: var(--text); padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="C"] .footer-logo { font-family: var(--hf); font-size: 15px; color: #fff; font-weight: 400; }
+[data-design="C"] .footer-logo span { color: var(--accent); font-style: italic; }
+[data-design="C"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="C"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.4); text-align: right; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN D — "The Record"
+   Deep forest #0E1E12 · Signal green #2D7A3A · Ivory #F7F4EE
+   Oswald + Lato — advocacy firm, conviction, justice
+═══════════════════════════════════════════════════════ */
+[data-design="D"] {
+  --bg: #F7F4EE;
+  --surface: #EDEAD3;
+  --green: #0E1E12;
+  --text: #111A0E;
+  --muted: #4A5443;
+  --accent: #2D7A3A;
+  --accent-lt: #3A9649;
+  --border: #D0CCBB;
+  --hf: 'Oswald', sans-serif;
+  --bf: 'Lato', sans-serif;
+}
+[data-design="D"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="D"] .nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--green); padding: 0 56px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-design="D"] .nav-logo { font-family: var(--hf); font-size: 18px; color: #fff; letter-spacing: 0.08em; font-weight: 600; text-transform: uppercase; }
+[data-design="D"] .nav-logo span { color: var(--accent-lt); }
+[data-design="D"] .nav-links { display: flex; gap: 28px; align-items: center; }
+[data-design="D"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+[data-design="D"] .nav-links a:hover { color: var(--accent-lt); }
+[data-design="D"] .nav-cta { background: var(--accent); color: #fff !important; padding: 9px 20px; }
+
+[data-design="D"] .hero {
+  min-height: 100vh; display: grid; grid-template-columns: 48% 52%;
+  padding-top: 64px; overflow: hidden;
+}
+[data-design="D"] .hero-left {
+  background: var(--green); display: flex; flex-direction: column;
+  justify-content: center; padding: 80px 56px;
+}
+[data-design="D"] .hero-eyebrow {
+  font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent-lt); margin-bottom: 24px;
+}
+[data-design="D"] .hero-h1 { font-family: var(--hf); font-size: clamp(52px, 6vw, 82px); line-height: 0.95; color: #fff; margin-bottom: 28px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+[data-design="D"] .hero-h1 .line2 { color: var(--accent-lt); display: block; }
+[data-design="D"] .hero-sub { font-family: var(--bf); font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.6); margin-bottom: 44px; font-weight: 300; }
+[data-design="D"] .hero-stats { display: flex; gap: 32px; margin-bottom: 44px; padding: 28px 0; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+[data-design="D"] .stat-num { font-family: var(--hf); font-size: 46px; color: var(--accent-lt); line-height: 1; font-weight: 600; }
+[data-design="D"] .stat-label { font-family: var(--bf); font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+[data-design="D"] .hero-btns { display: flex; gap: 14px; }
+[data-design="D"] .btn-primary { background: var(--accent); color: #fff; padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s; }
+[data-design="D"] .btn-primary:hover { background: var(--accent-lt); }
+[data-design="D"] .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.75); padding: 14px 28px; font-family: var(--bf); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="D"] .btn-ghost:hover { border-color: var(--accent-lt); color: var(--accent-lt); }
+
+[data-design="D"] .hero-right { position: relative; overflow: hidden; }
+[data-design="D"] .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05); opacity: 0.82; }
+[data-design="D"] .hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--green) 0%, rgba(14,30,18,0.25) 35%, transparent 100%); }
+
+[data-design="D"] .barstrip { background: var(--surface); border-bottom: 2px solid var(--accent); padding: 14px 56px; display: flex; gap: 0; overflow-x: auto; }
+[data-design="D"] .barstrip-item { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding: 0 24px; border-right: 1px solid var(--border); }
+[data-design="D"] .barstrip-item:first-child { padding-left: 0; }
+[data-design="D"] .barstrip-label { font-size: 9px; color: var(--accent); display: block; margin-bottom: 2px; }
+
+[data-design="D"] .section { padding: 88px 56px; }
+[data-design="D"] .section-label { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+[data-design="D"] .section-h2 { font-family: var(--hf); font-size: clamp(36px, 3.5vw, 52px); line-height: 1.0; color: var(--text); margin-bottom: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+[data-design="D"] .section-h2 em { color: var(--accent); font-style: normal; }
+
+[data-design="D"] .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); margin-top: 48px; }
+[data-design="D"] .practice-card { background: var(--bg); padding: 32px 28px; border-top: 3px solid transparent; transition: border-color 0.2s, background 0.2s; }
+[data-design="D"] .practice-card:hover { border-color: var(--accent); background: #fff; }
+[data-design="D"] .pc-icon { width: 36px; height: 36px; margin-bottom: 18px; color: var(--accent); }
+[data-design="D"] .pc-title { font-family: var(--hf); font-size: 20px; color: var(--text); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+[data-design="D"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: var(--muted); }
+
+[data-design="D"] .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; margin-top: 48px; }
+[data-design="D"] .about-left { font-family: var(--bf); font-size: 15px; line-height: 1.8; color: var(--muted); }
+[data-design="D"] .about-left p + p { margin-top: 16px; }
+[data-design="D"] .about-right { display: flex; flex-direction: column; gap: 28px; }
+[data-design="D"] .attorney-card { background: var(--green); padding: 32px; }
+[data-design="D"] .atty-name { font-family: var(--hf); font-size: 26px; color: #fff; margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+[data-design="D"] .atty-title { font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-lt); margin-bottom: 12px; }
+[data-design="D"] .atty-bio { font-family: var(--bf); font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+[data-design="D"] .atty-bar { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+
+[data-design="D"] .creds-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+[data-design="D"] .cred-badge { background: transparent; border: 1px solid var(--border); padding: 7px 14px; font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+[data-design="D"] .cta-section { background: var(--green); padding: 72px 56px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+[data-design="D"] .cta-h2 { font-family: var(--hf); font-size: clamp(36px, 4vw, 52px); color: #fff; line-height: 1.0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+[data-design="D"] .cta-h2 em { color: var(--accent-lt); font-style: normal; display: block; }
+[data-design="D"] .cta-sub { font-family: var(--bf); font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 12px; }
+
+[data-design="D"] .contact-section { padding: 80px 56px; background: var(--surface); }
+[data-design="D"] .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; }
+[data-design="D"] .ci-list { display: flex; flex-direction: column; gap: 28px; }
+[data-design="D"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="D"] .ci-icon { width: 44px; height: 44px; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent-lt); }
+[data-design="D"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+[data-design="D"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="D"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="D"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="D"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="D"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+[data-design="D"] .fi, [data-design="D"] .ft, [data-design="D"] .fsel {
+  background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--bf); font-size: 14px;
+  padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s;
+}
+[data-design="D"] .fi:focus, [data-design="D"] .ft:focus, [data-design="D"] .fsel:focus { border-color: var(--accent); }
+[data-design="D"] .ft { resize: vertical; min-height: 110px; }
+[data-design="D"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; opacity: 0.75; }
+
+[data-design="D"] .footer { background: var(--green); padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="D"] .footer-logo { font-family: var(--hf); font-size: 16px; color: #fff; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+[data-design="D"] .footer-logo span { color: var(--accent-lt); }
+[data-design="D"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(255,255,255,0.35); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="D"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.4); text-align: right; line-height: 1.7; }
+
+/* ── SHARED SUBMIT BUTTON ── */
+.submit-btn {
+  background: #B91C1C; color: #fff; border: none; cursor: pointer;
+  padding: 14px 28px; font-family: inherit; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.2s; align-self: flex-start;
+}
+[data-design="B"] .submit-btn { background: #B8860B; }
+[data-design="C"] .submit-btn { background: #1B3558; }
+[data-design="D"] .submit-btn { background: #2D7A3A; }
+.submit-btn:hover { opacity: 0.88; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Baker <span>Simmons</span></div>
+  <div class="nav-links">
+    <a href="#practice">Practice Areas</a>
+    <a href="#about">Our Attorneys</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Free Consultation</a>
+  </div>
+</nav>
+
+<!-- HERO (populated by JS) -->
+<section class="hero" id="hero"></section>
+
+<!-- BAR ADMISSIONS STRIP -->
+<div class="barstrip">
+  <div class="barstrip-item"><span class="barstrip-label">Bar Admissions</span>District of Columbia</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>Supreme Court of Virginia</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>U.S. Court of Appeals, D.C. Circuit</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>U.S. Court of Appeals, 4th Circuit</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>U.S. District Court, D.C.</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>Merit Systems Protection Board</div>
+  <div class="barstrip-item"><span class="barstrip-label">&nbsp;</span>EEOC · MSPB · DOHA</div>
+</div>
+
+<!-- PRACTICE AREAS -->
+<section class="section" id="practice">
+  <div class="section-label">Practice Areas</div>
+  <div class="section-h2">We <em>fight</em> for the wrongfully treated.</div>
+  <p style="font-family:var(--bf);font-size:15px;line-height:1.75;color:var(--muted);max-width:620px;">For over 33 years, Baker Simmons has been a litigation boutique built on one principle: every client deserves seasoned, aggressive representation — regardless of the size of their case.</p>
+  <div class="practice-grid" id="practice-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--surface);">
+  <div class="section-label">Our Attorneys</div>
+  <div class="section-h2">McGuireWoods-trained. <em>Client-focused.</em></div>
+  <div class="about-grid">
+    <div class="about-left">
+      <p>Baker Simmons, Attorneys and Counsellors at Law, has served Washington D.C. since 1992. We are a Black-owned, classic litigation boutique representing federal workers, licensed professionals, nonprofits, and individuals who have been discriminated against, retaliated against, or wrongfully harmed.</p>
+      <p>Our firm's primary clientele includes closely held corporations, non-profits, fraternal organizations, churches, licensed professionals, entrepreneurs, and federal workers in disputes with the U.S. Government. We represent our clients before D.C. and Virginia state and federal courts, the EEOC, MSPB, and DOHA.</p>
+      <p>We have an excellent reputation for thoroughness and completeness, and for securing effective outcomes at arbitration, conciliation, mediation, and trial.</p>
+      <div class="creds-grid">
+        <div class="cred-badge">Founded 1992</div>
+        <div class="cred-badge">Black-Owned Firm</div>
+        <div class="cred-badge">Martindale-Hubbell Distinguished</div>
+        <div class="cred-badge">Judicial Conference, 4th Circuit</div>
+        <div class="cred-badge">Virginia State Bar Award</div>
+        <div class="cred-badge">American College of Trial Lawyers</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="attorney-card">
+        <div class="atty-name">Richard Carnell Baker</div>
+        <div class="atty-title">Managing Partner</div>
+        <div class="atty-bio">Richard Baker has over 36 years of civil litigation experience in D.C. and Virginia federal and state courts. He began his career as a corporate and commercial litigator at McGuireWoods LLC. He served as Commissioner in Chancery of the Fairfax Circuit Court for over ten years, and as CEO/Chairman of a Federal Credit Union for seven years. He is a permanent member of the prestigious Judicial Conference of the Fourth Circuit and has received awards from the Virginia State Bar, American College of Trial Lawyers, and the U.S. Small Business Administration.</div>
+        <div class="atty-bar">American University Washington College of Law · D.C. · Virginia · U.S. Courts of Appeals, D.C. & 4th Circuits</div>
+      </div>
+      <div class="attorney-card">
+        <div class="atty-name">Amana Thompson Simmons</div>
+        <div class="atty-title">Trial Counsel</div>
+        <div class="atty-bio">Amana Thompson Simmons is a trial counsel for both employees and employers in employment and labor law matters, including grievances, collective bargaining disputes, EEOC, and Title VII anti-discrimination claims. She manages all aspects of litigation case management — legal analysis, pleadings, mediating claims, negotiating terms, and supervising attorneys and law clerks.</div>
+        <div class="atty-bar">Hampton University B.S. cum laude · American University Washington College of Law J.D. 1996 · Maryland · Virginia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div>
+    <div class="cta-h2">Your rights. <em>Your fight.</em><br>Our record.</div>
+    <div class="cta-sub">Federal employees facing removal, retaliation, or discrimination deserve counsel with courtroom experience — not just negotiators. We go to trial.</div>
+  </div>
+  <a href="#contact" class="btn-primary">Schedule Consultation</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Contact</div>
+  <div class="section-h2">Speak with <em>an attorney today.</em></div>
+  <div class="contact-grid">
+    <div>
+      <div class="ci-list" id="ci-list"></div>
+    </div>
+    <div>
+      <form class="form" onsubmit="return false;">
+        <div class="frow">
+          <div class="ff"><label class="fl">First Name</label><input class="fi" type="text" placeholder="First"></div>
+          <div class="ff"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Last"></div>
+        </div>
+        <div class="ff"><label class="fl">Email</label><input class="fi" type="email" placeholder="your@email.com"></div>
+        <div class="ff"><label class="fl">Phone</label><input class="fi" type="tel" placeholder="(202) 000-0000"></div>
+        <div class="ff">
+          <label class="fl">Matter Type</label>
+          <select class="fsel">
+            <option value="">Select a practice area</option>
+            <option>Federal Employee Representation (EEOC/MSPB)</option>
+            <option>Employment Discrimination</option>
+            <option>Whistleblower Protection</option>
+            <option>Retaliation</option>
+            <option>Civil Rights</option>
+            <option>Wrongful Termination</option>
+            <option>Breach of Contract</option>
+            <option>Personal Injury</option>
+            <option>Defamation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="ff"><label class="fl">Brief Description</label><textarea class="ft" placeholder="Briefly describe your matter…"></textarea></div>
+        <button class="submit-btn">Request Consultation</button>
+        <p class="fdis">This form does not create an attorney-client relationship. Do not include confidential information. Baker Simmons serves clients in Washington D.C., Maryland, and Virginia.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Baker <span>Simmons</span></div>
+  <div class="footer-dis">Baker Simmons, Attorneys and Counsellors at Law · Washington, D.C. · Founded 1992 · Attorney advertising. Prior results do not guarantee a similar outcome.</div>
+  <div class="footer-contact">(202) 775-0050<br>baker@bakersimmonslaw.com<br>2120 L Street NW, Suite 305</div>
+</footer>
+
+<!-- DESIGN SWITCHER -->
+<div class="design-switcher">
+  <div class="design-label">Design</div>
+  <div class="switcher-row">
+    <button class="sw-btn active" onclick="setDesign('A')"><span class="sw-letter">A</span><span class="sw-name">Standard</span></button>
+    <button class="sw-btn" onclick="setDesign('B')"><span class="sw-letter">B</span><span class="sw-name">Fight</span></button>
+    <button class="sw-btn" onclick="setDesign('C')"><span class="sw-letter">C</span><span class="sw-name">Federal</span></button>
+    <button class="sw-btn" onclick="setDesign('D')"><span class="sw-letter">D</span><span class="sw-name">Record</span></button>
+  </div>
+</div>
+
+<script>
+// ── DESIGN SWITCHER ──
+function setDesign(d) {
+  document.documentElement.setAttribute('data-design', d);
+  document.querySelectorAll('.sw-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['A','B','C','D'][i] === d);
+  });
+  layoutHero(d);
+  injectIcons(d);
+  injectContactIcons(d);
+}
+
+// ── HERO LAYOUT ──
+function layoutHero(d) {
+  const hero = document.getElementById('hero');
+  const accentA = '#B91C1C', accentB = '#D4AF37', accentC = '#A0855A', accentD = '#3A9649';
+  const acc = {A:accentA, B:accentB, C:accentC, D:accentD}[d];
+
+  if (d === 'A') {
+    hero.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:64px;';
+    hero.innerHTML = `
+      <div class="hero-left">
+        <div class="hero-eyebrow">Washington D.C. · Maryland · Virginia</div>
+        <h1 class="hero-h1">Fighting for<em>Your Rights.</em></h1>
+        <p class="hero-sub">For over 33 years, Baker Simmons has represented federal workers, civil rights plaintiffs, and individuals facing the most serious employment and civil disputes — in court.</p>
+        <div class="hero-stats">
+          <div><div class="stat-num">33+</div><div class="stat-label">Years in Practice</div></div>
+          <div><div class="stat-num">3</div><div class="stat-label">Jurisdictions</div></div>
+          <div><div class="stat-num">6</div><div class="stat-label">Federal Courts</div></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Free Consultation</a>
+          <a href="#practice" class="btn-ghost">Practice Areas</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="photos/ftc-rotunda.jpg" alt="Washington DC federal courthouse">
+      </div>`;
+  } else if (d === 'B') {
+    hero.style.cssText = 'min-height:100vh;position:relative;display:flex;align-items:center;padding-top:68px;overflow:hidden;background:#0A0A0A;';
+    hero.innerHTML = `
+      <div class="hero-bg">
+        <img src="photos/lincoln-aerial.jpg" alt="Washington DC">
+      </div>
+      <div class="hero-content">
+        <div class="hero-tag">Washington D.C. · Maryland · Virginia · Est. 1992</div>
+        <h1 class="hero-h1">Know Your<span class="line2">Rights.</span></h1>
+        <p class="hero-sub">Baker Simmons is a battle-tested litigation boutique representing federal employees, discrimination victims, and civil rights plaintiffs across D.C., Maryland, and Virginia. We don't settle when you deserve a verdict.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Free Consultation</a>
+          <a href="#practice" class="btn-ghost">Our Practice</a>
+        </div>
+      </div>
+      <div class="hero-stats-bar">
+        <div class="hsb-item"><div class="hsb-num">33+</div><div class="hsb-label">Years in Practice</div></div>
+        <div class="hsb-item"><div class="hsb-num">36+</div><div class="hsb-label">Years Trial Experience</div></div>
+        <div class="hsb-item"><div class="hsb-num">6</div><div class="hsb-label">Federal Courts</div></div>
+        <div class="hsb-item"><div class="hsb-num">DC · MD · VA</div><div class="hsb-label">Jurisdictions Served</div></div>
+      </div>`;
+  } else if (d === 'C') {
+    hero.style.cssText = 'display:grid;grid-template-columns:55% 45%;min-height:100vh;padding-top:64px;overflow:hidden;';
+    hero.innerHTML = `
+      <div class="hero-left">
+        <div class="hero-eyebrow">Washington D.C. · Maryland · Virginia</div>
+        <h1 class="hero-h1"><strong>Baker Simmons</strong>Attorneys and<em>Counsellors at Law</em></h1>
+        <p class="hero-sub">A Washington D.C. litigation boutique representing federal workers, civil rights plaintiffs, and professional licensing matters with the full weight of 36 years of trial experience.</p>
+        <div class="hero-stats">
+          <div><div class="stat-num">1992</div><div class="stat-label">Year Founded</div></div>
+          <div><div class="stat-num">36+</div><div class="stat-label">Years Trial Experience</div></div>
+          <div><div class="stat-num">6</div><div class="stat-label">Federal Courts</div></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Schedule Consultation</a>
+          <a href="#practice" class="btn-ghost">Practice Areas</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="photos/capitol-dome.jpg" alt="U.S. Capitol">
+      </div>`;
+  } else {
+    hero.style.cssText = 'display:grid;grid-template-columns:48% 52%;min-height:100vh;padding-top:64px;overflow:hidden;';
+    hero.innerHTML = `
+      <div class="hero-left">
+        <div class="hero-eyebrow">D.C. · Maryland · Virginia · Est. 1992</div>
+        <h1 class="hero-h1">On the<span class="line2">Record.</span></h1>
+        <p class="hero-sub">Federal workers, discrimination plaintiffs, and civil rights clients across D.C., Maryland, and Virginia have trusted Baker Simmons in court for over three decades. We go to trial.</p>
+        <div class="hero-stats">
+          <div><div class="stat-num">33+</div><div class="stat-label">Years in Practice</div></div>
+          <div><div class="stat-num">36+</div><div class="stat-label">Trial Experience</div></div>
+          <div><div class="stat-num">6</div><div class="stat-label">Federal Courts</div></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Free Consultation</a>
+          <a href="#practice" class="btn-ghost">Our Practice</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="photos/monument-aerial-nw.jpg" alt="Washington DC">
+      </div>`;
+  }
+}
+
+// ── PRACTICE AREA ICONS ──
+const practices = [
+  { title: 'Federal Employee Rights', desc: 'Representing federal sector employees in whistleblower, removal, discrimination, retaliation, and denial of promotion matters before the MSPB and EEOC.', icon: 'shield' },
+  { title: 'Employment Discrimination', desc: 'Title VII, ADA, ADEA, and Civil Rights Act claims for employees who have been discriminated against based on race, gender, disability, religion, or national origin.', icon: 'gavel' },
+  { title: 'Whistleblower Protection', desc: 'Protecting employees who report fraud, mismanagement, abuse of authority, and violations of law from illegal retaliation by their employers.', icon: 'eye' },
+  { title: 'Civil Rights & Retaliation', desc: 'Prosecuting unlawful retaliation claims for employees who exercised their protected rights and faced demotion, suspension, or removal as a result.', icon: 'scale' },
+  { title: 'Licensed Professional Defense', desc: 'Defending physicians, attorneys, dentists, and other licensed professionals in administrative disciplinary proceedings and related litigation.', icon: 'briefcase' },
+  { title: 'Commercial Litigation', desc: 'Breach of contract, fraud, breach of fiduciary duty, defamation, unfair competition, real estate disputes, and intellectual property matters.', icon: 'building' },
+];
+
+function getIcon(name, color) {
+  const icons = {
+    shield: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    gavel:  `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8.5 8.5a2.12 2.12 0 01-3-3L11 10"/><path d="M22 2l-5 5"/><path d="M9 9l6-6 4 4-6 6"/></svg>`,
+    eye:    `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    scale:  `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 9l4 8H3M21 9l-4 8h4M3 17h18M8 3h8"/></svg>`,
+    briefcase:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/></svg>`,
+    building:`<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18"/><path d="M9 21V7h6v14"/><path d="M6 8h.01M6 12h.01M6 16h.01M18 8h.01M18 12h.01M18 16h.01"/></svg>`,
+  };
+  return icons[name] || icons.shield;
+}
+
+function injectIcons(d) {
+  const colors = { A: '#B91C1C', B: '#D4AF37', C: '#1B3558', D: '#2D7A3A' };
+  const col = colors[d];
+  const grid = document.getElementById('practice-grid');
+  if (!grid) return;
+  grid.innerHTML = practices.map(p => `
+    <div class="practice-card">
+      <div class="pc-icon">${getIcon(p.icon, col)}</div>
+      <div class="pc-title">${p.title}</div>
+      <div class="pc-desc">${p.desc}</div>
+    </div>`).join('');
+}
+
+function injectContactIcons(d) {
+  const colors = { A: '#B91C1C', B: '#D4AF37', C: '#A0855A', D: '#3A9649' };
+  const col = colors[d];
+  const phoneIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>`;
+  const mailIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+  const mapIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+  const clockIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>`;
+
+  const list = document.getElementById('ci-list');
+  if (!list) return;
+  list.innerHTML = `
+    <div class="ci"><div class="ci-icon">${phoneIcon}</div><div><span class="ci-strong">Phone</span><span class="ci-val">(202) 775-0050</span></div></div>
+    <div class="ci"><div class="ci-icon">${mailIcon}</div><div><span class="ci-strong">Email</span><span class="ci-val">baker@bakersimmonslaw.com</span></div></div>
+    <div class="ci"><div class="ci-icon">${mapIcon}</div><div><span class="ci-strong">Office</span><span class="ci-val">2120 L Street NW, Suite 305<br>Washington, DC 20037</span></div></div>
+    <div class="ci"><div class="ci-icon">${clockIcon}</div><div><span class="ci-strong">Hours</span><span class="ci-val">Monday – Friday, 9:00 AM – 6:00 PM<br>Evening & weekend consultations available</span></div></div>`;
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  layoutHero('A');
+  injectIcons('A');
+  injectContactIcons('A');
+});
+</script>
+</body>
+</html>
